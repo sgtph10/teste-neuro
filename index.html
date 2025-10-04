@@ -1,0 +1,1734 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Avaliação Neurológica Inteligente - Análise Completa</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        primary: '#00d4aa',
+                        'primary-dark': '#00b8a0',
+                        secondary: '#0094cc',
+                        accent: '#005577',
+                        warning: '#F59E0B',
+                        danger: '#EF4444',
+                        success: '#10B981'
+                    },
+                    fontFamily: {
+                        'display': ['Inter', 'system-ui', 'sans-serif'],
+                        'body': ['Inter', 'system-ui', 'sans-serif'],
+                    },
+                    animation: {
+                        'pulse-slow': 'pulse 3s ease-in-out infinite',
+                        'bounce-slow': 'bounce 2s infinite',
+                        'fade-in': 'fadeIn 0.5s ease-out',
+                        'slide-up': 'slideUp 0.6s ease-out',
+                        'scale-in': 'scaleIn 0.4s ease-out'
+                    },
+                    keyframes: {
+                        fadeIn: {
+                            '0%': { opacity: '0' },
+                            '100%': { opacity: '1' }
+                        },
+                        slideUp: {
+                            '0%': { transform: 'translateY(20px)', opacity: '0' },
+                            '100%': { transform: 'translateY(0)', opacity: '1' }
+                        },
+                        scaleIn: {
+                            '0%': { transform: 'scale(0.95)', opacity: '0' },
+                            '100%': { transform: 'scale(1)', opacity: '1' }
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap');
+        
+        /* Gradiente de fundo tecnológico com imagem */
+        .gradient-bg {
+            background: 
+                linear-gradient(135deg, rgba(248, 250, 252, 0.95) 0%, rgba(226, 232, 240, 0.95) 30%, rgba(203, 213, 225, 0.95) 70%, rgba(241, 245, 249, 0.95) 100%),
+                url('https://pfst.cf2.poecdn.net/base/image/ad8af644c2b5af162f0df4989420beb3e705df4fb18493953d06b90669968d8c?w=1024&h=1024');
+            background-size: cover;
+            background-position: center;
+            background-attachment: fixed;
+            min-height: 100vh;
+        }
+        
+        .dark .gradient-bg {
+            background: 
+                linear-gradient(135deg, rgba(15, 23, 42, 0.95) 0%, rgba(30, 41, 59, 0.95) 30%, rgba(51, 65, 85, 0.95) 70%, rgba(15, 23, 42, 0.95) 100%),
+                url('https://pfst.cf2.poecdn.net/base/image/ad8af644c2b5af162f0df4989420beb3e705df4fb18493953d06b90669968d8c?w=1024&h=1024');
+            background-size: cover;
+            background-position: center;
+            background-attachment: fixed;
+        }
+        
+        /* Texto com gradiente tecnológico */
+        .gradient-text {
+            background: linear-gradient(135deg, #00d4aa, #0094cc, #005577);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            animation: pulse-slow 3s ease-in-out infinite;
+        }
+        
+        /* Card glass morphism avançado */
+        .glass-card {
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(20px);
+            border: 1px solid rgba(255, 255, 255, 0.3);
+            box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.25);
+        }
+
+        .dark .glass-card {
+            background: rgba(30, 41, 59, 0.95);
+            backdrop-filter: blur(20px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.5);
+        }
+        
+        /* Botão tecnológico */
+        .tech-button {
+            background: linear-gradient(135deg, #00d4aa, #0094cc);
+            box-shadow: 0 8px 25px 0 rgba(0, 212, 170, 0.4);
+            transform: translateY(0);
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        .tech-button:hover {
+            background: linear-gradient(135deg, #00b8a0, #007bb3);
+            box-shadow: 0 12px 35px 0 rgba(0, 212, 170, 0.6);
+            transform: translateY(-2px);
+        }
+        
+        /* Animação de progresso */
+        .progress-shimmer {
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .progress-shimmer::after {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255,255,255,0.7), transparent);
+            animation: shimmer 2s infinite;
+        }
+        
+        @keyframes shimmer {
+            0% { left: -100%; }
+            100% { left: 100%; }
+        }
+        
+        /* Spinner tecnológico */
+        .tech-spinner {
+            border: 3px solid rgba(0, 212, 170, 0.2);
+            border-top-color: #00d4aa;
+            animation: spin 1s linear infinite;
+        }
+        
+        @keyframes spin {
+            to { transform: rotate(360deg); }
+        }
+
+        /* Hover cards com animação suave */
+        .hover-tech-card {
+            transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+        
+        .hover-tech-card:hover {
+            transform: translateY(-8px) scale(1.02);
+            box-shadow: 0 25px 50px -5px rgba(0, 212, 170, 0.3);
+        }
+
+        /* Responsividade melhorada */
+        @media (max-width: 768px) {
+            .tech-button {
+                padding: 16px 24px;
+                font-size: 16px;
+            }
+            
+            .glass-card {
+                margin: 16px;
+                padding: 24px;
+            }
+        }
+        
+        /* Estilo para opções selecionadas */
+        .option-selected {
+            background: linear-gradient(135deg, rgba(0, 212, 170, 0.1), rgba(0, 148, 204, 0.1));
+            border-color: #00d4aa !important;
+            box-shadow: 0 8px 25px rgba(0, 212, 170, 0.2);
+        }
+        
+        /* Status badges */
+        .status-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            padding: 8px 16px;
+            border-radius: 12px;
+            font-weight: 600;
+            font-size: 14px;
+        }
+        
+        .status-baixo { background: rgba(16, 185, 129, 0.1); color: #059669; }
+        .status-leve { background: rgba(245, 158, 11, 0.1); color: #D97706; }
+        .status-moderado { background: rgba(251, 146, 60, 0.1); color: #EA580C; }
+        .status-intenso { background: rgba(239, 68, 68, 0.1); color: #DC2626; }
+    </style>
+</head>
+<body class="gradient-bg text-gray-800 dark:text-white font-body">
+    <!-- Detecção de modo escuro -->
+    <script>
+        if (window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches) {
+            document.documentElement.classList.add('dark');
+        }
+        window.matchMedia('(prefers-color-scheme: dark)').addEventListener('change', event => {
+            if (event.matches) {
+                document.documentElement.classList.add('dark');
+            } else {
+                document.documentElement.classList.remove('dark');
+            }
+        });
+    </script>
+
+    <div class="container mx-auto px-4 py-8 max-w-7xl min-h-screen">
+        <!-- Tela Inicial -->
+        <div id="home-screen" class="text-center animate-fade-in">
+            <div class="mb-20">
+                <h1 class="text-5xl md:text-8xl font-bold gradient-text mb-8 font-display leading-tight">
+                    Avaliação Neurológica Inteligente
+                </h1>
+                <div class="max-w-5xl mx-auto mb-16">
+                    <p class="text-2xl md:text-3xl text-gray-600 dark:text-gray-300 mb-8 font-light leading-relaxed">
+                        Análise científica avançada com IA para identificação precisa de indicadores neurológicos e de saúde mental
+                    </p>
+                    <p class="text-lg md:text-xl text-gray-500 dark:text-gray-400 font-light">
+                        Metodologia baseada em escalas clínicas validadas e protocolos neurocientíficos
+                    </p>
+                </div>
+                
+                <button 
+                    onclick="startQuiz()" 
+                    class="tech-button text-white font-bold py-6 px-16 rounded-2xl text-2xl animate-scale-in hover:animate-bounce-slow"
+                >
+                    Iniciar Avaliação
+                </button>
+            </div>
+            
+            <!-- Cards informativos com design melhorado -->
+            <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-8 mt-20 animate-slide-up">
+                <div class="glass-card rounded-3xl p-8 hover-tech-card">
+                    <div class="w-20 h-20 mx-auto mb-8 bg-gradient-to-br from-blue-500/20 to-blue-600/30 rounded-2xl flex items-center justify-center">
+                        <svg class="w-10 h-10 text-blue-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M20 13V6a2 2 0 00-2-2H6a2 2 0 00-2 2v7m16 0v5a2 2 0 01-2 2H6a2 2 0 01-2-2v-5m16 0h-2.586a1 1 0 00-.707.293l-2.414 2.414a1 1 0 01-.707.293h-3.172a1 1 0 01-.707-.293l-2.414-2.414A1 1 0 006.586 13H4"></path>
+                        </svg>
+                    </div>
+                    <h3 class="text-xl font-bold mb-4 text-blue-600 dark:text-blue-400">Indicadores Depressivos</h3>
+                    <p class="text-gray-600 dark:text-gray-300 leading-relaxed">Análise profunda de humor, energia, motivação e padrões emocionais</p>
+                </div>
+                
+                <div class="glass-card rounded-3xl p-8 hover-tech-card">
+                    <div class="w-20 h-20 mx-auto mb-8 bg-gradient-to-br from-green-500/20 to-green-600/30 rounded-2xl flex items-center justify-center">
+                        <svg class="w-10 h-10 text-green-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 10V3L4 14h7v7l9-11h-7z"></path>
+                        </svg>
+                    </div>
+                    <h3 class="text-xl font-bold mb-4 text-green-600 dark:text-green-400">Atenção e Hiperatividade</h3>
+                    <p class="text-gray-600 dark:text-gray-300 leading-relaxed">Avaliação detalhada de concentração, foco e controle de impulsos</p>
+                </div>
+                
+                <div class="glass-card rounded-3xl p-8 hover-tech-card">
+                    <div class="w-20 h-20 mx-auto mb-8 bg-gradient-to-br from-yellow-500/20 to-yellow-600/30 rounded-2xl flex items-center justify-center">
+                        <svg class="w-10 h-10 text-yellow-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4m0 4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"></path>
+                        </svg>
+                    </div>
+                    <h3 class="text-xl font-bold mb-4 text-yellow-600 dark:text-yellow-400">Ansiedade e Preocupação</h3>
+                    <p class="text-gray-600 dark:text-gray-300 leading-relaxed">Identificação de padrões ansiosos e sintomas físicos relacionados</p>
+                </div>
+                
+                <div class="glass-card rounded-3xl p-8 hover-tech-card">
+                    <div class="w-20 h-20 mx-auto mb-8 bg-gradient-to-br from-purple-500/20 to-purple-600/30 rounded-2xl flex items-center justify-center">
+                        <svg class="w-10 h-10 text-purple-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9.663 17h4.673M12 3v1m6.364 1.636l-.707.707M21 12h-1M4 12H3m3.343-5.657l-.707-.707m2.828 9.9a5 5 0 117.072 0l-.548.547A3.374 3.374 0 0014 18.469V19a2 2 0 11-4 0v-.531c0-.895-.356-1.754-.988-2.386l-.548-.547z"></path>
+                        </svg>
+                    </div>
+                    <h3 class="text-xl font-bold mb-4 text-purple-600 dark:text-purple-400">Funções Cognitivas</h3>
+                    <p class="text-gray-600 dark:text-gray-300 leading-relaxed">Verificação completa de memória, linguagem e processamento neural</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Quiz -->
+        <div id="quiz-screen" class="hidden animate-fade-in">
+            <div class="glass-card rounded-3xl p-6 md:p-12 shadow-2xl max-w-5xl mx-auto">
+                <!-- Barra de Progresso Tecnológica -->
+                <div class="mb-12">
+                    <div class="flex flex-col sm:flex-row justify-between items-center mb-6 gap-4">
+                        <span id="question-counter" class="text-lg font-semibold text-gray-600 dark:text-gray-300">Pergunta 1 de 20</span>
+                        <span id="progress-text" class="text-lg font-semibold text-primary">0%</span>
+                    </div>
+                    <div class="w-full bg-gray-200 dark:bg-gray-700 rounded-full h-6 progress-shimmer shadow-inner overflow-hidden">
+                        <div id="progress-fill" class="bg-gradient-to-r from-primary via-secondary to-success h-6 rounded-full transition-all duration-1000 ease-out" style="width: 0%"></div>
+                    </div>
+                </div>
+
+                <!-- Categoria atual melhorada -->
+                <div id="current-category" class="text-center mb-12 animate-scale-in">
+                    <div class="inline-flex items-center px-8 py-4 rounded-3xl text-lg font-bold bg-gradient-to-r from-primary/10 to-secondary/10 text-primary border-2 border-primary/30 shadow-lg hover-tech-card">
+                        <span id="category-icon" class="mr-4">
+                            <svg class="w-8 h-8" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M20 13V6a2 2 0 00-2-2H6a2 2 0 00-2 2v7m16 0v5a2 2 0 01-2 2H6a2 2 0 01-2-2v-5m16 0h-2.586a1 1 0 00-.707.293l-2.414 2.414a1 1 0 01-.707.293h-3.172a1 1 0 01-.707-.293l-2.414-2.414A1 1 0 006.586 13H4"></path>
+                            </svg>
+                        </span>
+                        <span id="category-name">Indicadores Depressivos</span>
+                    </div>
+                </div>
+
+                <!-- Pergunta -->
+                <div class="mb-16">
+                    <h2 id="question-text" class="text-2xl md:text-4xl font-bold leading-relaxed text-center max-w-4xl mx-auto text-gray-800 dark:text-white"></h2>
+                </div>
+
+                <!-- Opções de resposta modernizadas -->
+                <div id="options-container" class="space-y-4 mb-16 max-w-4xl mx-auto"></div>
+
+                <!-- Botões de navegação melhorados -->
+                <div class="flex flex-col sm:flex-row gap-4 max-w-3xl mx-auto">
+                    <button 
+                        id="prev-btn" 
+                        onclick="previousQuestion()" 
+                        class="flex-1 bg-gray-300 hover:bg-gray-400 dark:bg-gray-700 dark:hover:bg-gray-600 text-gray-700 dark:text-white font-bold py-4 px-8 rounded-2xl transition-all duration-300 text-lg disabled:opacity-50 disabled:cursor-not-allowed"
+                        disabled
+                    >
+                        Anterior
+                    </button>
+                    <button 
+                        id="next-btn" 
+                        onclick="nextQuestion()" 
+                        disabled
+                        class="flex-1 tech-button disabled:bg-gray-400 disabled:cursor-not-allowed text-white font-bold py-4 px-8 rounded-2xl transition-all duration-300 text-lg"
+                    >
+                        Próxima
+                    </button>
+                    <button 
+                        id="finish-btn" 
+                        onclick="finishQuiz()" 
+                        class="hidden flex-1 bg-gradient-to-r from-success to-green-600 hover:from-green-600 hover:to-green-700 text-white font-bold py-4 px-8 rounded-2xl transition-all duration-300 text-lg shadow-lg"
+                    >
+                        Ver Resultado
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Resultado -->
+        <div id="result-screen" class="hidden animate-fade-in">
+            <div class="glass-card rounded-3xl p-6 md:p-12 shadow-2xl max-w-7xl mx-auto">
+                <div class="text-center mb-16">
+                    <h2 class="text-4xl md:text-6xl font-bold gradient-text mb-6 font-display">Relatório de Avaliação Neurológica</h2>
+                    <p class="text-xl text-gray-600 dark:text-gray-300">Análise científica completa dos seus indicadores neurológicos</p>
+                </div>
+                
+                <!-- Resultados por categoria com design aprimorado -->
+                <div class="grid md:grid-cols-2 gap-8 mb-16">
+                    <!-- Depressão -->
+                    <div class="glass-card rounded-3xl p-8 border-l-4 border-blue-500 hover-tech-card">
+                        <div class="flex items-center mb-8">
+                            <div class="w-16 h-16 bg-gradient-to-br from-blue-500/20 to-blue-600/30 rounded-2xl flex items-center justify-center mr-6">
+                                <svg class="w-8 h-8 text-blue-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M20 13V6a2 2 0 00-2-2H6a2 2 0 00-2 2v7m16 0v5a2 2 0 01-2 2H6a2 2 0 01-2-2v-5m16 0h-2.586a1 1 0 00-.707.293l-2.414 2.414a1 1 0 01-.707.293h-3.172a1 1 0 01-.707-.293l-2.414-2.414A1 1 0 006.586 13H4"></path>
+                                </svg>
+                            </div>
+                            <h3 class="text-2xl font-bold text-blue-600 dark:text-blue-400">Indicadores Depressivos</h3>
+                        </div>
+                        <div class="mb-6">
+                            <div class="flex justify-between mb-3">
+                                <span class="text-gray-600 dark:text-gray-300 font-semibold">Pontuação:</span>
+                                <span id="depression-score" class="font-bold text-2xl text-blue-600">--/15</span>
+                            </div>
+                            <div class="w-full bg-blue-100 dark:bg-blue-900/30 rounded-full h-4 overflow-hidden">
+                                <div id="depression-bar" class="bg-gradient-to-r from-blue-500 to-blue-600 h-4 rounded-full transition-all duration-2000 ease-out" style="width: 0%"></div>
+                            </div>
+                        </div>
+                        <div id="depression-level" class="status-badge status-baixo">Baixo</div>
+                    </div>
+
+                    <!-- TDAH -->
+                    <div class="glass-card rounded-3xl p-8 border-l-4 border-green-500 hover-tech-card">
+                        <div class="flex items-center mb-8">
+                            <div class="w-16 h-16 bg-gradient-to-br from-green-500/20 to-green-600/30 rounded-2xl flex items-center justify-center mr-6">
+                                <svg class="w-8 h-8 text-green-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 10V3L4 14h7v7l9-11h-7z"></path>
+                                </svg>
+                            </div>
+                            <h3 class="text-2xl font-bold text-green-600 dark:text-green-400">Atenção e Hiperatividade</h3>
+                        </div>
+                        <div class="mb-6">
+                            <div class="flex justify-between mb-3">
+                                <span class="text-gray-600 dark:text-gray-300 font-semibold">Pontuação:</span>
+                                <span id="adhd-score" class="font-bold text-2xl text-green-600">--/15</span>
+                            </div>
+                            <div class="w-full bg-green-100 dark:bg-green-900/30 rounded-full h-4 overflow-hidden">
+                                <div id="adhd-bar" class="bg-gradient-to-r from-green-500 to-green-600 h-4 rounded-full transition-all duration-2000 ease-out" style="width: 0%"></div>
+                            </div>
+                        </div>
+                        <div id="adhd-level" class="status-badge status-baixo">Baixo</div>
+                    </div>
+
+                    <!-- Ansiedade -->
+                    <div class="glass-card rounded-3xl p-8 border-l-4 border-yellow-500 hover-tech-card">
+                        <div class="flex items-center mb-8">
+                            <div class="w-16 h-16 bg-gradient-to-br from-yellow-500/20 to-yellow-600/30 rounded-2xl flex items-center justify-center mr-6">
+                                <svg class="w-8 h-8 text-yellow-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4m0 4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"></path>
+                                </svg>
+                            </div>
+                            <h3 class="text-2xl font-bold text-yellow-600 dark:text-yellow-400">Ansiedade e Preocupação</h3>
+                        </div>
+                        <div class="mb-6">
+                            <div class="flex justify-between mb-3">
+                                <span class="text-gray-600 dark:text-gray-300 font-semibold">Pontuação:</span>
+                                <span id="anxiety-score" class="font-bold text-2xl text-yellow-600">--/15</span>
+                            </div>
+                            <div class="w-full bg-yellow-100 dark:bg-yellow-900/30 rounded-full h-4 overflow-hidden">
+                                <div id="anxiety-bar" class="bg-gradient-to-r from-yellow-500 to-yellow-600 h-4 rounded-full transition-all duration-2000 ease-out" style="width: 0%"></div>
+                            </div>
+                        </div>
+                        <div id="anxiety-level" class="status-badge status-baixo">Baixo</div>
+                    </div>
+
+                    <!-- Neurológico -->
+                    <div class="glass-card rounded-3xl p-8 border-l-4 border-purple-500 hover-tech-card">
+                        <div class="flex items-center mb-8">
+                            <div class="w-16 h-16 bg-gradient-to-br from-purple-500/20 to-purple-600/30 rounded-2xl flex items-center justify-center mr-6">
+                                <svg class="w-8 h-8 text-purple-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9.663 17h4.673M12 3v1m6.364 1.636l-.707.707M21 12h-1M4 12H3m3.343-5.657l-.707-.707m2.828 9.9a5 5 0 117.072 0l-.548.547A3.374 3.374 0 0014 18.469V19a2 2 0 11-4 0v-.531c0-.895-.356-1.754-.988-2.386l-.548-.547z"></path>
+                                </svg>
+                            </div>
+                            <h3 class="text-2xl font-bold text-purple-600 dark:text-purple-400">Funções Cognitivas</h3>
+                        </div>
+                        <div class="mb-6">
+                            <div class="flex justify-between mb-3">
+                                <span class="text-gray-600 dark:text-gray-300 font-semibold">Pontuação:</span>
+                                <span id="neuro-score" class="font-bold text-2xl text-purple-600">--/15</span>
+                            </div>
+                            <div class="w-full bg-purple-100 dark:bg-purple-900/30 rounded-full h-4 overflow-hidden">
+                                <div id="neuro-bar" class="bg-gradient-to-r from-purple-500 to-purple-600 h-4 rounded-full transition-all duration-2000 ease-out" style="width: 0%"></div>
+                            </div>
+                        </div>
+                        <div id="neuro-level" class="status-badge status-baixo">Baixo</div>
+                    </div>
+                </div>
+
+                <!-- Resumo geral melhorado -->
+                <div class="glass-card rounded-3xl p-10 mb-12 border border-primary/20 hover-tech-card">
+                    <h3 class="text-3xl font-bold mb-8 text-center gradient-text">Síntese da Avaliação</h3>
+                    <div id="general-summary" class="text-gray-700 dark:text-gray-300 space-y-6 text-xl leading-relaxed">
+                        <!-- Será preenchido dinamicamente -->
+                    </div>
+                </div>
+
+                <!-- Recomendações melhoradas -->
+                <div class="glass-card rounded-3xl p-10 mb-12 border border-blue-500/20 hover-tech-card">
+                    <h3 class="text-3xl font-bold mb-8 text-center text-primary">Recomendações Profissionais</h3>
+                    <div id="recommendations" class="text-gray-700 dark:text-gray-300 space-y-6 text-lg leading-relaxed">
+                        <!-- Será preenchido dinamicamente -->
+                    </div>
+                </div>
+
+                <!-- Ações -->
+                <div class="grid md:grid-cols-2 gap-6">
+                    <button 
+                        onclick="shareResult()" 
+                        class="tech-button text-white font-bold py-6 px-8 rounded-2xl text-xl hover-tech-card"
+                    >
+                        Compartilhar Relatório
+                    </button>
+                    <button 
+                        onclick="restartQuiz()" 
+                        class="bg-gray-300 hover:bg-gray-400 dark:bg-gray-700 dark:hover:bg-gray-600 text-gray-700 dark:text-white font-bold py-6 px-8 rounded-2xl text-xl hover-tech-card"
+                    >
+                        Nova Avaliação
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Modal de Pagamento Compacto -->
+    <div id="payment-modal" class="hidden fixed inset-0 bg-black/90 backdrop-blur-sm flex items-center justify-center p-4 z-50">
+        <div class="glass-card rounded-2xl p-6 max-w-sm w-full shadow-2xl animate-scale-in">
+            <div class="text-center">
+                <div class="w-16 h-16 mx-auto mb-4 bg-gradient-to-br from-success/20 to-green-600/30 rounded-xl flex items-center justify-center">
+                    <svg class="w-8 h-8 text-success" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8c-1.657 0-3 .895-3 2s1.343 2 3 2 3 .895 3 2-1.343 2-3 2m0-8c1.11 0 2.08.402 2.599 1M12 8V7m0 1v8m0 0v1m0-1c-1.11 0-2.08-.402-2.599-1"></path>
+                    </svg>
+                </div>
+                
+                <h2 class="text-xl font-bold mb-4 gradient-text">Pagamento para Consulta</h2>
+                <p class="text-gray-600 dark:text-gray-300 mb-6 text-sm">
+                    Apenas <span class="text-success font-bold text-2xl">R$ 9,90</span><br>
+                    <span class="text-xs">para acessar sua análise neurológica completa</span>
+                </p>
+                
+                <div id="qr-container" class="bg-gradient-to-br from-gray-50 to-gray-100 dark:from-gray-800 dark:to-gray-700 rounded-2xl p-4 mb-6 shadow-inner">
+                    <div id="qr-code" class="w-32 h-32 mx-auto bg-white rounded-xl flex items-center justify-center shadow-lg">
+                        <div class="tech-spinner w-8 h-8 rounded-full border-4"></div>
+                    </div>
+                </div>
+                
+                <p class="text-gray-500 dark:text-gray-400 mb-6 text-sm">Escaneie com seu aplicativo bancário ou PIX</p>
+                
+                <!-- Código PIX para copiar -->
+                <div id="pix-code-container" class="hidden mb-6">
+                    <div class="glass-card rounded-xl p-4 border-2 border-gray-300 dark:border-gray-600">
+                        <div class="flex items-center justify-between mb-3">
+                            <span class="text-gray-600 dark:text-gray-300 font-bold text-sm">Código PIX:</span>
+                            <button 
+                                id="copy-pix-btn" 
+                                onclick="copyPixCode()" 
+                                class="tech-button text-white text-xs px-4 py-2 rounded-lg flex items-center space-x-2"
+                            >
+                                <svg class="w-3 h-3" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 16H6a2 2 0 01-2-2V6a2 2 0 012-2h8a2 2 0 012 2v2m-6 12h8a2 2 0 002-2v-8a2 2 0 00-2-2h-8a2 2 0 00-2 2v8a2 2 0 002 2z"></path>
+                                </svg>
+                                <span>Copiar</span>
+                            </button>
+                        </div>
+                        <div id="pix-code-text" class="bg-white dark:bg-gray-800 rounded-lg p-3 text-xs font-mono text-gray-700 dark:text-gray-300 break-all border-2 border-gray-300 dark:border-gray-600 max-h-24 overflow-y-auto">
+                            <!-- Código PIX será inserido aqui -->
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="flex space-x-2 mb-6">
+                    <button 
+                        id="show-qr-btn" 
+                        onclick="showPaymentMethod('qr')" 
+                        class="flex-1 bg-primary/20 text-primary border-2 border-primary text-xs py-2 px-4 rounded-xl font-bold"
+                    >
+                        QR Code
+                    </button>
+                    <button 
+                        id="show-code-btn" 
+                        onclick="showPaymentMethod('code')" 
+                        class="flex-1 bg-gray-200 dark:bg-gray-700 text-gray-700 dark:text-gray-300 border-2 border-gray-300 dark:border-gray-600 text-xs py-2 px-4 rounded-xl font-bold"
+                    >
+                        Código PIX
+                    </button>
+                </div>
+                
+                <div id="payment-status" class="mb-6">
+                    <div class="flex items-center justify-center space-x-3">
+                        <div class="tech-spinner w-4 h-4 rounded-full"></div>
+                        <span class="text-yellow-500 font-medium text-sm">Gerando código PIX...</span>
+                    </div>
+                </div>
+
+                <button 
+                    onclick="closePaymentModal()" 
+                    class="w-full bg-gray-300 hover:bg-gray-400 dark:bg-gray-700 dark:hover:bg-gray-600 text-gray-700 dark:text-white font-bold py-3 px-6 rounded-xl text-sm"
+                >
+                    Cancelar
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Modal de Compartilhamento -->
+    <div id="share-modal" class="hidden fixed inset-0 bg-black/90 backdrop-blur-sm flex items-center justify-center p-4 z-50">
+        <div class="glass-card rounded-3xl p-10 max-w-lg w-full shadow-2xl animate-scale-in">
+            <div class="text-center">
+                <h2 class="text-3xl font-bold mb-8 gradient-text">Compartilhar Relatório</h2>
+                <p class="text-gray-600 dark:text-gray-300 mb-10 text-lg">Escolha o formato para compartilhar:</p>
+                
+                <div class="space-y-4">
+                    <button 
+                        onclick="downloadAsPDF()" 
+                        class="w-full bg-red-600 hover:bg-red-700 text-white font-bold py-6 px-8 rounded-2xl flex items-center justify-center space-x-3 text-lg hover-tech-card"
+                    >
+                        <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 10v6m0 0l-3-3m3 3l3-3m2 8H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"></path>
+                        </svg>
+                        <span>Baixar PDF</span>
+                    </button>
+                    
+                    <button 
+                        onclick="downloadAsImage()" 
+                        class="w-full bg-blue-600 hover:bg-blue-700 text-white font-bold py-6 px-8 rounded-2xl flex items-center justify-center space-x-3 text-lg hover-tech-card"
+                    >
+                        <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 16l4.586-4.586a2 2 0 012.828 0L16 16m-2-2l1.586-1.586a2 2 0 012.828 0L20 14m-6-6h.01M6 20h12a2 2 0 002-2V6a2 2 0 00-2-2H6a2 2 0 00-2 2v12a2 2 0 002 2z"></path>
+                        </svg>
+                        <span>Baixar Imagem</span>
+                    </button>
+                    
+                    <button 
+                        onclick="shareText()" 
+                        class="w-full tech-button text-white font-bold py-6 px-8 rounded-2xl flex items-center justify-center space-x-3 text-lg"
+                    >
+                        <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8.684 13.342C8.886 12.938 9 12.482 9 12c0-.482-.114-.938-.316-1.342m0 2.684a3 3 0 110-2.684m0 2.684l6.632 3.316m-6.632-6l6.632-3.316m0 0a3 3 0 105.367-2.684 3 3 0 00-5.367 2.684zm0 9.316a3 3 0 105.367 2.684 3 3 0 00-5.367-2.684z"></path>
+                        </svg>
+                        <span>Compartilhar Link</span>
+                    </button>
+                </div>
+                
+                <button 
+                    onclick="closeShareModal()" 
+                    class="w-full bg-gray-300 hover:bg-gray-400 dark:bg-gray-700 dark:hover:bg-gray-600 text-gray-700 dark:text-white font-bold py-4 px-8 rounded-2xl mt-8"
+                >
+                    Cancelar
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Perguntas organizadas por categoria (5 perguntas por categoria)
+        const QUESTIONS = [
+            // DEPRESSÃO (0-4)
+            {
+                category: 'depression',
+                categoryName: 'Indicadores Depressivos',
+                categoryIcon: `<svg class="w-8 h-8" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M20 13V6a2 2 0 00-2-2H6a2 2 0 00-2 2v7m16 0v5a2 2 0 01-2 2H6a2 2 0 01-2-2v-5m16 0h-2.586a1 1 0 00-.707.293l-2.414 2.414a1 1 0 01-.707.293h-3.172a1 1 0 01-.707-.293l-2.414-2.414A1 1 0 006.586 13H4"></path>
+                </svg>`,
+                question: "Nas últimas duas semanas, com que frequência você se sentiu desanimado(a), deprimido(a) ou sem esperança?",
+                options: ["Nunca", "Raramente", "Frequentemente", "Quase sempre"]
+            },
+            {
+                category: 'depression',
+                categoryName: 'Indicadores Depressivos',
+                categoryIcon: `<svg class="w-8 h-8" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M20 13V6a2 2 0 00-2-2H6a2 2 0 00-2 2v7m16 0v5a2 2 0 01-2 2H6a2 2 0 01-2-2v-5m16 0h-2.586a1 1 0 00-.707.293l-2.414 2.414a1 1 0 01-.707.293h-3.172a1 1 0 01-.707-.293l-2.414-2.414A1 1 0 006.586 13H4"></path>
+                </svg>`,
+                question: "Com que frequência você tem pouco interesse ou prazer em fazer atividades que antes gostava?",
+                options: ["Nunca", "Raramente", "Frequentemente", "Quase sempre"]
+            },
+            {
+                category: 'depression',
+                categoryName: 'Indicadores Depressivos',
+                categoryIcon: `<svg class="w-8 h-8" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M20 13V6a2 2 0 00-2-2H6a2 2 0 00-2 2v7m16 0v5a2 2 0 01-2 2H6a2 2 0 01-2-2v-5m16 0h-2.586a1 1 0 00-.707.293l-2.414 2.414a1 1 0 01-.707.293h-3.172a1 1 0 01-.707-.293l-2.414-2.414A1 1 0 006.586 13H4"></path>
+                </svg>`,
+                question: "Você tem problemas para adormecer ou permanecer dormindo, ou dorme demais?",
+                options: ["Nunca", "Raramente", "Frequentemente", "Quase sempre"]
+            },
+            {
+                category: 'depression',
+                categoryName: 'Indicadores Depressivos',
+                categoryIcon: `<svg class="w-8 h-8" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M20 13V6a2 2 0 00-2-2H6a2 2 0 00-2 2v7m16 0v5a2 2 0 01-2 2H6a2 2 0 01-2-2v-5m16 0h-2.586a1 1 0 00-.707.293l-2.414 2.414a1 1 0 01-.707.293h-3.172a1 1 0 01-.707-.293l-2.414-2.414A1 1 0 006.586 13H4"></path>
+                </svg>`,
+                question: "Você se sente cansado(a) ou com pouca energia na maior parte dos dias?",
+                options: ["Nunca", "Raramente", "Frequentemente", "Quase sempre"]
+            },
+            {
+                category: 'depression',
+                categoryName: 'Indicadores Depressivos',
+                categoryIcon: `<svg class="w-8 h-8" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M20 13V6a2 2 0 00-2-2H6a2 2 0 00-2 2v7m16 0v5a2 2 0 01-2 2H6a2 2 0 01-2-2v-5m16 0h-2.586a1 1 0 00-.707.293l-2.414 2.414a1 1 0 01-.707.293h-3.172a1 1 0 01-.707-.293l-2.414-2.414A1 1 0 006.586 13H4"></path>
+                </svg>`,
+                question: "Você tem dificuldades de concentração ou para tomar decisões simples?",
+                options: ["Nunca", "Raramente", "Frequentemente", "Quase sempre"]
+            },
+
+            // TDAH (5-9)
+            {
+                category: 'adhd',
+                categoryName: 'Atenção e Hiperatividade',
+                categoryIcon: `<svg class="w-8 h-8" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 10V3L4 14h7v7l9-11h-7z"></path>
+                </svg>`,
+                question: "Com que frequência você tem dificuldade para prestar atenção em detalhes ou comete erros por descuido?",
+                options: ["Nunca", "Raramente", "Frequentemente", "Quase sempre"]
+            },
+            {
+                category: 'adhd',
+                categoryName: 'Atenção e Hiperatividade',
+                categoryIcon: `<svg class="w-8 h-8" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 10V3L4 14h7v7l9-11h-7z"></path>
+                </svg>`,
+                question: "Você tem dificuldade para manter a atenção em tarefas ou atividades por períodos prolongados?",
+                options: ["Nunca", "Raramente", "Frequentemente", "Quase sempre"]
+            },
+            {
+                category: 'adhd',
+                categoryName: 'Atenção e Hiperatividade',
+                categoryIcon: `<svg class="w-8 h-8" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 10V3L4 14h7v7l9-11h-7z"></path>
+                </svg>`,
+                question: "Com que frequência você se sente inquieto(a) ou tem dificuldade para ficar parado(a)?",
+                options: ["Nunca", "Raramente", "Frequentemente", "Quase sempre"]
+            },
+            {
+                category: 'adhd',
+                categoryName: 'Atenção e Hiperatividade',
+                categoryIcon: `<svg class="w-8 h-8" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 10V3L4 14h7v7l9-11h-7z"></path>
+                </svg>`,
+                question: "Você frequentemente deixa tarefas inacabadas ou tem dificuldade para finalizá-las?",
+                options: ["Nunca", "Raramente", "Frequentemente", "Quase sempre"]
+            },
+            {
+                category: 'adhd',
+                categoryName: 'Atenção e Hiperatividade',
+                categoryIcon: `<svg class="w-8 h-8" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 10V3L4 14h7v7l9-11h-7z"></path>
+                </svg>`,
+                question: "Com que frequência você age impulsivamente ou tem dificuldade para esperar sua vez?",
+                options: ["Nunca", "Raramente", "Frequentemente", "Quase sempre"]
+            },
+
+            // ANSIEDADE (10-14)
+            {
+                category: 'anxiety',
+                categoryName: 'Ansiedade e Preocupação',
+                categoryIcon: `<svg class="w-8 h-8" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4m0 4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"></path>
+                </svg>`,
+                question: "Nas últimas semanas, você se sentiu nervoso(a), ansioso(a) ou muito preocupado(a)?",
+                options: ["Nunca", "Raramente", "Frequentemente", "Quase sempre"]
+            },
+            {
+                category: 'anxiety',
+                categoryName: 'Ansiedade e Preocupação',
+                categoryIcon: `<svg class="w-8 h-8" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4m0 4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"></path>
+                </svg>`,
+                question: "Você tem dificuldade para controlar suas preocupações?",
+                options: ["Nunca", "Raramente", "Frequentemente", "Quase sempre"]
+            },
+            {
+                category: 'anxiety',
+                categoryName: 'Ansiedade e Preocupação',
+                categoryIcon: `<svg class="w-8 h-8" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4m0 4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"></path>
+                </svg>`,
+                question: "Você se preocupa excessivamente com diferentes aspectos da vida?",
+                options: ["Nunca", "Raramente", "Frequentemente", "Quase sempre"]
+            },
+            {
+                category: 'anxiety',
+                categoryName: 'Ansiedade e Preocupação',
+                categoryIcon: `<svg class="w-8 h-8" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4m0 4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"></path>
+                </svg>`,
+                question: "Você tem sintomas físicos quando está ansioso(a) (coração acelerado, suor, tremor)?",
+                options: ["Nunca", "Raramente", "Frequentemente", "Quase sempre"]
+            },
+            {
+                category: 'anxiety',
+                categoryName: 'Ansiedade e Preocupação',
+                categoryIcon: `<svg class="w-8 h-8" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4m0 4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"></path>
+                </svg>`,
+                question: "Você evita situações que podem causar ansiedade?",
+                options: ["Nunca", "Raramente", "Frequentemente", "Quase sempre"]
+            },
+
+            // NEUROLÓGICO (15-19)
+            {
+                category: 'neurological',
+                categoryName: 'Funções Cognitivas',
+                categoryIcon: `<svg class="w-8 h-8" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9.663 17h4.673M12 3v1m6.364 1.636l-.707.707M21 12h-1M4 12H3m3.343-5.657l-.707-.707m2.828 9.9a5 5 0 117.072 0l-.548.547A3.374 3.374 0 0014 18.469V19a2 2 0 11-4 0v-.531c0-.895-.356-1.754-.988-2.386l-.548-.547z"></path>
+                </svg>`,
+                question: "Você tem problemas de memória ou esquece coisas importantes frequentemente?",
+                options: ["Nunca", "Raramente", "Frequentemente", "Quase sempre"]
+            },
+            {
+                category: 'neurological',
+                categoryName: 'Funções Cognitivas',
+                categoryIcon: `<svg class="w-8 h-8" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9.663 17h4.673M12 3v1m6.364 1.636l-.707.707M21 12h-1M4 12H3m3.343-5.657l-.707-.707m2.828 9.9a5 5 0 117.072 0l-.548.547A3.374 3.374 0 0014 18.469V19a2 2 0 11-4 0v-.531c0-.895-.356-1.754-.988-2.386l-.548-.547z"></path>
+                </svg>`,
+                question: "Você tem dificuldades para encontrar palavras ou se expressar claramente?",
+                options: ["Nunca", "Raramente", "Frequentemente", "Quase sempre"]
+            },
+            {
+                category: 'neurological',
+                categoryName: 'Funções Cognitivas',
+                categoryIcon: `<svg class="w-8 h-8" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9.663 17h4.673M12 3v1m6.364 1.636l-.707.707M21 12h-1M4 12H3m3.343-5.657l-.707-.707m2.828 9.9a5 5 0 117.072 0l-.548.547A3.374 3.374 0 0014 18.469V19a2 2 0 11-4 0v-.531c0-.895-.356-1.754-.988-2.386l-.548-.547z"></path>
+                </svg>`,
+                question: "Você sente tonturas, dores de cabeça frequentes ou problemas de equilíbrio?",
+                options: ["Nunca", "Raramente", "Frequentemente", "Quase sempre"]
+            },
+            {
+                category: 'neurological',
+                categoryName: 'Funções Cognitivas',
+                categoryIcon: `<svg class="w-8 h-8" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9.663 17h4.673M12 3v1m6.364 1.636l-.707.707M21 12h-1M4 12H3m3.343-5.657l-.707-.707m2.828 9.9a5 5 0 117.072 0l-.548.547A3.374 3.374 0 0014 18.469V19a2 2 0 11-4 0v-.531c0-.895-.356-1.754-.988-2.386l-.548-.547z"></path>
+                </svg>`,
+                question: "Você tem mudanças bruscas de humor ou reações emocionais intensas?",
+                options: ["Nunca", "Raramente", "Frequentemente", "Quase sempre"]
+            },
+            {
+                category: 'neurological',
+                categoryName: 'Funções Cognitivas',
+                categoryIcon: `<svg class="w-8 h-8" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9.663 17h4.673M12 3v1m6.364 1.636l-.707.707M21 12h-1M4 12H3m3.343-5.657l-.707-.707m2.828 9.9a5 5 0 117.072 0l-.548.547A3.374 3.374 0 0014 18.469V19a2 2 0 11-4 0v-.531c0-.895-.356-1.754-.988-2.386l-.548-.547z"></path>
+                </svg>`,
+                question: "Você tem problemas de coordenação motora ou movimentos involuntários?",
+                options: ["Nunca", "Raramente", "Frequentemente", "Quase sempre"]
+            }
+        ];
+
+        // Variáveis globais
+        let currentQuestion = 0;
+        let userAnswers = [];
+        let testUuid = null;
+        let paymentCheckInterval = null;
+        let currentPixCode = null;
+        let paymentCompleted = false;
+
+        /**
+         * Iniciar o quiz
+         */
+        function startQuiz() {
+            userAnswers = new Array(20).fill(undefined);
+            currentQuestion = 0;
+            paymentCompleted = false;
+            
+            document.getElementById('home-screen').classList.add('hidden');
+            document.getElementById('quiz-screen').classList.remove('hidden');
+            showQuestion();
+        }
+
+        /**
+         * Mostrar pergunta atual
+         */
+        function showQuestion() {
+            if (currentQuestion >= QUESTIONS.length) return;
+
+            const question = QUESTIONS[currentQuestion];
+            
+            // Atualizar contador e progresso
+            document.getElementById('question-counter').textContent = `Pergunta ${currentQuestion + 1} de ${QUESTIONS.length}`;
+            const progress = ((currentQuestion) / QUESTIONS.length) * 100;
+            document.getElementById('progress-fill').style.width = `${progress}%`;
+            document.getElementById('progress-text').textContent = `${Math.round(progress)}%`;
+
+            // Atualizar categoria
+            document.getElementById('category-icon').innerHTML = question.categoryIcon;
+            document.getElementById('category-name').textContent = question.categoryName;
+
+            // Mostrar pergunta
+            document.getElementById('question-text').textContent = question.question;
+
+            // Criar opções de resposta melhoradas
+            const optionsContainer = document.getElementById('options-container');
+            optionsContainer.innerHTML = '';
+
+            question.options.forEach((option, index) => {
+                const optionDiv = document.createElement('div');
+                optionDiv.className = 'option glass-card hover:border-primary rounded-2xl p-6 cursor-pointer transition-all duration-500 transform hover:scale-[1.02] hover-tech-card border-2 border-gray-200 dark:border-gray-600';
+                
+                // Cores diferentes para cada nível de intensidade
+                const intensityColors = [
+                    'hover:border-green-400 hover:bg-green-50 dark:hover:bg-green-900/20',
+                    'hover:border-yellow-400 hover:bg-yellow-50 dark:hover:bg-yellow-900/20',
+                    'hover:border-orange-400 hover:bg-orange-50 dark:hover:bg-orange-900/20',
+                    'hover:border-red-400 hover:bg-red-50 dark:hover:bg-red-900/20'
+                ];
+                
+                optionDiv.className += ` ${intensityColors[index]}`;
+                
+                optionDiv.innerHTML = `
+                    <div class="flex items-center justify-between">
+                        <div class="flex items-center space-x-6">
+                            <div class="w-12 h-12 rounded-2xl border-3 border-gray-300 dark:border-gray-600 flex items-center justify-center text-xl font-bold bg-gradient-to-br from-gray-50 to-gray-100 dark:from-gray-700 dark:to-gray-800 shadow-lg">
+                                ${index}
+                            </div>
+                            <span class="text-lg md:text-xl font-semibold">${option}</span>
+                        </div>
+                        <div class="text-sm font-bold px-4 py-2 rounded-xl shadow-md ${
+                            index === 0 ? 'bg-green-100 text-green-700' :
+                            index === 1 ? 'bg-yellow-100 text-yellow-700' :
+                            index === 2 ? 'bg-orange-100 text-orange-700' :
+                            'bg-red-100 text-red-700'
+                        }">
+                            ${index === 0 ? 'Nunca' : index === 1 ? 'Pouco' : index === 2 ? 'Moderado' : 'Intenso'}
+                        </div>
+                    </div>
+                `;
+                optionDiv.onclick = () => selectOption(index, optionDiv);
+                optionsContainer.appendChild(optionDiv);
+            });
+
+            // Marcar resposta previamente selecionada (se houver)
+            if (userAnswers[currentQuestion] !== undefined) {
+                const previousSelection = userAnswers[currentQuestion];
+                const optionElements = document.querySelectorAll('.option');
+                if (optionElements[previousSelection]) {
+                    selectOption(previousSelection, optionElements[previousSelection]);
+                }
+            }
+
+            // Atualizar botões de navegação
+            updateNavigationButtons();
+        }
+
+        /**
+         * Selecionar opção de resposta
+         */
+        function selectOption(index, element) {
+            // Remove seleção anterior
+            document.querySelectorAll('.option').forEach(opt => {
+                opt.classList.remove('option-selected');
+            });
+            
+            // Adiciona seleção atual
+            element.classList.add('option-selected');
+            
+            // Salva resposta
+            userAnswers[currentQuestion] = index;
+            
+            // Atualiza botões
+            updateNavigationButtons();
+        }
+
+        /**
+         * Atualizar estado dos botões de navegação
+         */
+        function updateNavigationButtons() {
+            const prevBtn = document.getElementById('prev-btn');
+            const nextBtn = document.getElementById('next-btn');
+            const finishBtn = document.getElementById('finish-btn');
+
+            // Botão anterior
+            prevBtn.disabled = currentQuestion === 0;
+
+            // Botão próximo/finalizar
+            const hasAnswer = userAnswers[currentQuestion] !== undefined;
+            
+            if (currentQuestion === QUESTIONS.length - 1) {
+                nextBtn.classList.add('hidden');
+                finishBtn.classList.remove('hidden');
+            } else {
+                nextBtn.classList.remove('hidden');
+                finishBtn.classList.add('hidden');
+                nextBtn.disabled = !hasAnswer;
+            }
+        }
+
+        /**
+         * Ir para pergunta anterior
+         */
+        function previousQuestion() {
+            if (currentQuestion > 0) {
+                currentQuestion--;
+                showQuestion();
+            }
+        }
+
+        /**
+         * Ir para próxima pergunta - com verificação de pagamento na 10ª pergunta
+         */
+        function nextQuestion() {
+            if (userAnswers[currentQuestion] === undefined) {
+                return;
+            }
+
+            // Verificar se chegou na 10ª pergunta e ainda não pagou
+            if (currentQuestion === 9 && !paymentCompleted) {
+                // Mostrar modal de pagamento após responder a 10ª pergunta
+                showPaymentModalAtQuestion10();
+                return;
+            }
+
+            if (currentQuestion < QUESTIONS.length - 1) {
+                currentQuestion++;
+                showQuestion();
+            }
+        }
+
+        /**
+         * Mostrar modal de pagamento na 10ª pergunta
+         */
+        async function showPaymentModalAtQuestion10() {
+            try {
+                console.log('Verificando dados antes do envio na 10ª pergunta:');
+                console.log('UserAnswers length:', userAnswers.length);
+                console.log('UserAnswers preenchidas até agora:', userAnswers.slice(0, 10));
+                
+                // Verificar se há respostas undefined nas primeiras 10 perguntas
+                const undefinedIndexes = [];
+                userAnswers.slice(0, 10).forEach((answer, index) => {
+                    if (answer === undefined || answer === null) {
+                        undefinedIndexes.push(index + 1);
+                    }
+                });
+
+                if (undefinedIndexes.length > 0) {
+                    showCustomAlert(`Por favor, responda todas as perguntas até agora. Faltam: ${undefinedIndexes.join(', ')}`);
+                    return;
+                }
+
+                // Preencher respostas restantes com valor padrão para enviar ao servidor
+                const answersToSubmit = [...userAnswers];
+                for (let i = 10; i < 20; i++) {
+                    if (answersToSubmit[i] === undefined) {
+                        answersToSubmit[i] = 0; // Valor padrão
+                    }
+                }
+
+                const requestData = {
+                    answers: answersToSubmit,
+                    email: 'cliente@neuro-test.com.br'
+                };
+
+                console.log('Enviando dados para o servidor:', requestData);
+
+                // Submeter o teste para obter o UUID
+                const response = await fetch('/submit_neuro_test', {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json',
+                        'Accept': 'application/json'
+                    },
+                    body: JSON.stringify(requestData)
+                });
+
+                const responseText = await response.text();
+                console.log('Response text:', responseText);
+
+                if (!response.ok) {
+                    let errorMessage = 'Erro ao processar teste';
+                    try {
+                        const errorData = JSON.parse(responseText);
+                        errorMessage = errorData.error || errorMessage;
+                    } catch (e) {
+                        errorMessage = `HTTP ${response.status}: ${responseText}`;
+                    }
+                    throw new Error(errorMessage);
+                }
+
+                let result;
+                try {
+                    result = JSON.parse(responseText);
+                } catch (e) {
+                    throw new Error('Resposta inválida do servidor');
+                }
+
+                console.log('Resultado do teste:', result);
+                
+                if (!result.test_uuid) {
+                    throw new Error('UUID do teste não retornado pelo servidor');
+                }
+
+                testUuid = result.test_uuid;
+
+                // Mostrar modal de pagamento
+                document.getElementById('payment-modal').classList.remove('hidden');
+
+                // Criar pagamento
+                await createPayment();
+
+            } catch (error) {
+                console.error('Erro detalhado ao processar teste na 10ª pergunta:', error);
+                showCustomAlert(`Erro: ${error.message}`);
+            }
+        }
+
+        /**
+         * Finalizar quiz - agora só mostra resultado se já pagou
+         */
+        function finishQuiz() {
+            if (!paymentCompleted) {
+                showCustomAlert('Você precisa completar o pagamento para acessar o resultado completo.');
+                return;
+            }
+
+            // Verificar se todas as perguntas foram respondidas
+            const missingAnswers = [];
+            for (let i = 0; i < QUESTIONS.length; i++) {
+                if (userAnswers[i] === undefined) {
+                    missingAnswers.push(i + 1);
+                }
+            }
+
+            if (missingAnswers.length > 0) {
+                showCustomAlert(`Você ainda não respondeu às perguntas: ${missingAnswers.join(', ')}`);
+                return;
+            }
+
+            // Mostrar resultado
+            showResult({ user_answers: userAnswers });
+        }
+
+        /**
+         * Criar pagamento - valor alterado para R$ 9,90
+         */
+        async function createPayment() {
+            try {
+                updatePaymentStatus('Gerando código PIX...', 'yellow');
+
+                const requestData = {
+                    test_uuid: testUuid
+                };
+
+                const response = await fetch('/create_neuro_payment', {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json',
+                        'Accept': 'application/json'
+                    },
+                    body: JSON.stringify(requestData)
+                });
+
+                const responseText = await response.text();
+
+                if (!response.ok) {
+                    let errorMessage = 'Erro ao criar pagamento';
+                    try {
+                        const errorData = JSON.parse(responseText);
+                        errorMessage = errorData.error || errorMessage;
+                    } catch (parseError) {
+                        errorMessage = `HTTP ${response.status}: ${responseText}`;
+                    }
+                    
+                    updatePaymentStatus(`Erro: ${errorMessage}`, 'red');
+                    throw new Error(errorMessage);
+                }
+
+                let payment;
+                try {
+                    payment = JSON.parse(responseText);
+                } catch (parseError) {
+                    throw new Error('Resposta inválida do servidor');
+                }
+
+                // Armazenar código PIX para copiar
+                currentPixCode = payment.qr_code_text;
+
+                // Exibir QR Code
+                if (payment.qr_code_base64) {
+                    const qrCodeElement = document.getElementById('qr-code');
+                    qrCodeElement.innerHTML = `<img src="data:image/png;base64,${payment.qr_code_base64}" alt="QR Code PIX" class="w-32 h-32 rounded-xl shadow-lg">`;
+                }
+
+                // Preencher código PIX para cópia
+                if (currentPixCode) {
+                    document.getElementById('pix-code-text').textContent = currentPixCode;
+                }
+
+                updatePaymentStatus('Aguardando pagamento...', 'yellow');
+
+                // Iniciar verificação de pagamento
+                startPaymentCheck();
+
+            } catch (error) {
+                console.error('Erro completo ao criar pagamento:', error);
+                
+                const currentStatus = document.getElementById('payment-status').textContent;
+                if (currentStatus.includes('Gerando código PIX')) {
+                    updatePaymentStatus(`Erro: ${error.message}`, 'red');
+                }
+            }
+        }
+
+        /**
+         * Iniciar verificação de pagamento
+         */
+        function startPaymentCheck() {
+            if (paymentCheckInterval) {
+                clearInterval(paymentCheckInterval);
+            }
+
+            paymentCheckInterval = setInterval(async () => {
+                try {
+                    const response = await fetch(`/check_neuro_payment/${testUuid}`, {
+                        method: 'GET',
+                        headers: {
+                            'Accept': 'application/json'
+                        }
+                    });
+                    
+                    if (!response.ok) {
+                        throw new Error(`HTTP ${response.status}`);
+                    }
+
+                    const status = await response.json();
+
+                    if (status.payment_status === 'approved') {
+                        clearInterval(paymentCheckInterval);
+                        updatePaymentStatus('Pagamento confirmado!', 'green');
+                        paymentCompleted = true;
+                        
+                        setTimeout(() => {
+                            closePaymentModal();
+                            // Permitir continuar para próxima pergunta
+                            if (currentQuestion < QUESTIONS.length - 1) {
+                                currentQuestion++;
+                                showQuestion();
+                            }
+                        }, 2000);
+                    }
+                } catch (error) {
+                    console.error('Erro ao verificar pagamento:', error);
+                }
+            }, 3000);
+
+            // Parar verificação após 30 minutos
+            setTimeout(() => {
+                if (paymentCheckInterval) {
+                    clearInterval(paymentCheckInterval);
+                    updatePaymentStatus('Tempo limite excedido. Tente novamente.', 'red');
+                }
+            }, 30 * 60 * 1000);
+        }
+
+        /**
+         * Alternar método de pagamento (QR Code / Código PIX)
+         */
+        function showPaymentMethod(method) {
+            const qrContainer = document.getElementById('qr-container');
+            const codeContainer = document.getElementById('pix-code-container');
+            const qrBtn = document.getElementById('show-qr-btn');
+            const codeBtn = document.getElementById('show-code-btn');
+
+            if (method === 'qr') {
+                qrContainer.classList.remove('hidden');
+                codeContainer.classList.add('hidden');
+                
+                qrBtn.className = 'flex-1 bg-primary/20 text-primary border-2 border-primary text-xs py-2 px-4 rounded-xl font-bold';
+                codeBtn.className = 'flex-1 bg-gray-200 dark:bg-gray-700 text-gray-700 dark:text-gray-300 border-2 border-gray-300 dark:border-gray-600 text-xs py-2 px-4 rounded-xl font-bold';
+            } else {
+                qrContainer.classList.add('hidden');
+                codeContainer.classList.remove('hidden');
+                
+                qrBtn.className = 'flex-1 bg-gray-200 dark:bg-gray-700 text-gray-700 dark:text-gray-300 border-2 border-gray-300 dark:border-gray-600 text-xs py-2 px-4 rounded-xl font-bold';
+                codeBtn.className = 'flex-1 bg-primary/20 text-primary border-2 border-primary text-xs py-2 px-4 rounded-xl font-bold';
+            }
+        }
+
+        /**
+         * Copiar código PIX
+         */
+        function copyPixCode() {
+            if (!currentPixCode) {
+                showCustomAlert('Código PIX não disponível');
+                return;
+            }
+
+            navigator.clipboard.writeText(currentPixCode).then(() => {
+                const button = document.getElementById('copy-pix-btn');
+                const originalText = button.innerHTML;
+                
+                button.innerHTML = '<svg class="w-3 h-3" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path></svg><span>Copiado!</span>';
+                button.classList.add('bg-green-600');
+                button.classList.remove('tech-button');
+                
+                setTimeout(() => {
+                    button.innerHTML = originalText;
+                    button.classList.remove('bg-green-600');
+                    button.classList.add('tech-button');
+                }, 3000);
+                
+            }).catch(() => {
+                showCustomAlert('Erro ao copiar código PIX');
+            });
+        }
+
+        /**
+         * Atualizar status do pagamento
+         */
+        function updatePaymentStatus(message, color) {
+            const statusElement = document.getElementById('payment-status');
+            const colors = {
+                yellow: 'text-yellow-500',
+                green: 'text-green-500',
+                red: 'text-red-500'
+            };
+
+            if (color === 'green') {
+                statusElement.innerHTML = `
+                    <div class="flex items-center justify-center space-x-3">
+                        <svg class="w-4 h-4 ${colors[color]}" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path>
+                        </svg>
+                        <span class="${colors[color]} font-bold text-sm">${message}</span>
+                    </div>
+                `;
+            } else if (color === 'red') {
+                statusElement.innerHTML = `
+                    <div class="flex items-center justify-center space-x-3">
+                        <svg class="w-4 h-4 ${colors[color]}" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"></path>
+                        </svg>
+                        <span class="${colors[color]} font-medium text-sm">${message}</span>
+                    </div>
+                `;
+            } else {
+                statusElement.innerHTML = `
+                    <div class="flex items-center justify-center space-x-3">
+                        <div class="tech-spinner w-4 h-4 rounded-full"></div>
+                        <span class="${colors[color]} font-medium text-sm">${message}</span>
+                    </div>
+                `;
+            }
+        }
+
+        /**
+         * Fechar modal de pagamento
+         */
+        function closePaymentModal() {
+            if (paymentCheckInterval) {
+                clearInterval(paymentCheckInterval);
+            }
+            document.getElementById('payment-modal').classList.add('hidden');
+        }
+
+        /**
+         * Mostrar resultado da avaliação
+         */
+        function showResult(data) {
+            document.getElementById('quiz-screen').classList.add('hidden');
+            document.getElementById('result-screen').classList.remove('hidden');
+            
+            // Calcular pontuações por categoria
+            const scores = calculateCategoryScores(data.user_answers);
+            
+            // Preencher resultados para cada categoria
+            fillCategoryResults('depression', scores.depression);
+            fillCategoryResults('adhd', scores.adhd);
+            fillCategoryResults('anxiety', scores.anxiety);
+            fillCategoryResults('neuro', scores.neurological);
+            
+            // Gerar resumo geral
+            generateGeneralSummary(scores);
+            
+            // Gerar recomendações
+            generateRecommendations(scores);
+        }
+
+        /**
+         * Calcular pontuações por categoria
+         */
+        function calculateCategoryScores(answers) {
+            const scores = {
+                depression: 0,
+                adhd: 0,
+                anxiety: 0,
+                neurological: 0
+            };
+
+            // Depressão: perguntas 0-4
+            for (let i = 0; i < 5; i++) {
+                scores.depression += answers[i] || 0;
+            }
+
+            // TDAH: perguntas 5-9
+            for (let i = 5; i < 10; i++) {
+                scores.adhd += answers[i] || 0;
+            }
+
+            // Ansiedade: perguntas 10-14
+            for (let i = 10; i < 15; i++) {
+                scores.anxiety += answers[i] || 0;
+            }
+
+            // Neurológico: perguntas 15-19
+            for (let i = 15; i < 20; i++) {
+                scores.neurological += answers[i] || 0;
+            }
+
+            return scores;
+        }
+
+        /**
+         * Preencher resultados de uma categoria
+         */
+        function fillCategoryResults(category, score) {
+            const maxScore = 15; // 5 perguntas × 3 pontos máximos
+            const percentage = (score / maxScore) * 100;
+            
+            // Determinar nível e classe CSS
+            let level, statusClass;
+            if (score <= 3) {
+                level = "Baixo";
+                statusClass = "status-baixo";
+            } else if (score <= 7) {
+                level = "Leve";
+                statusClass = "status-leve";
+            } else if (score <= 11) {
+                level = "Moderado";
+                statusClass = "status-moderado";
+            } else {
+                level = "Intenso";
+                statusClass = "status-intenso";
+            }
+
+            // Atualizar elementos na tela
+            document.getElementById(`${category}-score`).textContent = `${score}/${maxScore}`;
+            
+            const levelElement = document.getElementById(`${category}-level`);
+            levelElement.textContent = `Nível: ${level}`;
+            levelElement.className = `status-badge ${statusClass}`;
+            
+            // Animar barra de progresso
+            setTimeout(() => {
+                document.getElementById(`${category}-bar`).style.width = `${percentage}%`;
+            }, 500);
+        }
+
+        /**
+         * Gerar resumo geral melhorado
+         */
+        function generateGeneralSummary(scores) {
+            const summaryContainer = document.getElementById('general-summary');
+            const totalScore = scores.depression + scores.adhd + scores.anxiety + scores.neurological;
+            const maxTotalScore = 60; // 4 categorias × 15 pontos máximos
+            const overallPercentage = (totalScore / maxTotalScore) * 100;
+            
+            let overallLevel, advice, riskLevel;
+            if (overallPercentage <= 25) {
+                overallLevel = "Baixo";
+                riskLevel = "status-baixo";
+                advice = "Seus indicadores estão dentro da normalidade. Continue mantendo hábitos saudáveis para o bem-estar mental e neurológico.";
+            } else if (overallPercentage <= 45) {
+                overallLevel = "Leve";
+                riskLevel = "status-leve";
+                advice = "Alguns indicadores merecem atenção. Recomendamos conversar com um profissional de saúde mental para orientação personalizada.";
+            } else if (overallPercentage <= 65) {
+                overallLevel = "Moderado";
+                riskLevel = "status-moderado";
+                advice = "Vários indicadores sugerem que você pode se beneficiar significativamente de apoio profissional especializado.";
+            } else {
+                overallLevel = "Intenso";
+                riskLevel = "status-intenso";
+                advice = "Os indicadores sugerem fortemente que você procure ajuda profissional especializada com urgência para uma avaliação completa.";
+            }
+
+            summaryContainer.innerHTML = `
+                <div class="text-center mb-8">
+                    <div class="text-4xl font-bold mb-4">Pontuação Geral: <span class="gradient-text">${totalScore}/${maxTotalScore}</span></div>
+                    <div class="inline-block">
+                        <span class="status-badge ${riskLevel} text-lg">Nível Geral: ${overallLevel}</span>
+                    </div>
+                </div>
+                <div class="bg-gradient-to-r from-gray-50 to-gray-100 dark:from-gray-800 dark:to-gray-700 rounded-2xl p-8 shadow-inner">
+                    <p class="text-center text-xl leading-relaxed">${advice}</p>
+                </div>
+                <div class="mt-8 grid md:grid-cols-4 gap-6 text-center">
+                    <div class="glass-card rounded-2xl p-6">
+                        <div class="text-3xl font-bold text-blue-600 mb-2">${scores.depression}/15</div>
+                        <div class="text-sm text-gray-600 dark:text-gray-400">Depressão</div>
+                    </div>
+                    <div class="glass-card rounded-2xl p-6">
+                        <div class="text-3xl font-bold text-green-600 mb-2">${scores.adhd}/15</div>
+                        <div class="text-sm text-gray-600 dark:text-gray-400">TDAH</div>
+                    </div>
+                    <div class="glass-card rounded-2xl p-6">
+                        <div class="text-3xl font-bold text-yellow-600 mb-2">${scores.anxiety}/15</div>
+                        <div class="text-sm text-gray-600 dark:text-gray-400">Ansiedade</div>
+                    </div>
+                    <div class="glass-card rounded-2xl p-6">
+                        <div class="text-3xl font-bold text-purple-600 mb-2">${scores.neurological}/15</div>
+                        <div class="text-sm text-gray-600 dark:text-gray-400">Neurológico</div>
+                    </div>
+                </div>
+            `;
+        }
+
+        /**
+         * Gerar recomendações baseadas nos resultados
+         */
+        function generateRecommendations(scores) {
+            const recommendationsContainer = document.getElementById('recommendations');
+            let recommendations = [];
+
+            // Recomendações específicas baseadas em cada categoria
+            if (scores.depression >= 8) {
+                recommendations.push({
+                    icon: "Procure um psicólogo ou psiquiatra para avaliação especializada de sintomas depressivos",
+                    priority: "alta"
+                });
+            }
+            
+            if (scores.adhd >= 8) {
+                recommendations.push({
+                    icon: "Considere uma avaliação neuropsicológica para investigar possível TDAH com especialista",
+                    priority: "alta"
+                });
+            }
+            
+            if (scores.anxiety >= 8) {
+                recommendations.push({
+                    icon: "Busque ajuda profissional para gerenciar sintomas de ansiedade de forma adequada",
+                    priority: "alta"
+                });
+            }
+            
+            if (scores.neurological >= 8) {
+                recommendations.push({
+                    icon: "Recomenda-se consulta com neurologista para investigação detalhada das funções cognitivas",
+                    priority: "alta"
+                });
+            }
+
+            // Recomendações gerais de bem-estar
+            recommendations.push({
+                icon: "Mantenha um estilo de vida saudável com exercícios regulares, sono adequado e alimentação balanceada",
+                priority: "media"
+            });
+
+            recommendations.push({
+                icon: "Pratique técnicas de relaxamento como meditação, mindfulness ou respiração profunda",
+                priority: "media"
+            });
+            
+            if (recommendations.filter(r => r.priority === 'alta').length > 0) {
+                recommendations.push({
+                    icon: "Esta avaliação é apenas indicativa - sempre consulte profissionais de saúde mental qualificados para diagnóstico e tratamento",
+                    priority: "baixa"
+                });
+            }
+
+            recommendationsContainer.innerHTML = recommendations.map(rec => {
+                const priorityClass = rec.priority === 'alta' ? 'border-red-200 bg-red-50 dark:bg-red-900/20' :
+                                   rec.priority === 'media' ? 'border-blue-200 bg-blue-50 dark:bg-blue-900/20' :
+                                   'border-gray-200 bg-gray-50 dark:bg-gray-900/20';
+                
+                return `<div class="glass-card rounded-2xl p-6 border-2 ${priorityClass} hover-tech-card">
+                    <div class="flex items-start space-x-4">
+                        <div class="flex-1">
+                            <span class="leading-relaxed text-lg">${rec.icon}</span>
+                        </div>
+                    </div>
+                </div>`;
+            }).join('');
+        }
+
+        /**
+         * Compartilhar resultado
+         */
+        function shareResult() {
+            document.getElementById('share-modal').classList.remove('hidden');
+        }
+
+        /**
+         * Fechar modal de compartilhamento
+         */
+        function closeShareModal() {
+            document.getElementById('share-modal').classList.add('hidden');
+        }
+
+        /**
+         * Download como PDF
+         */
+        function downloadAsPDF() {
+            try {
+                const button = event.target;
+                const originalText = button.innerHTML;
+                button.innerHTML = '<div class="tech-spinner w-4 h-4 rounded-full inline-block"></div><span>Gerando PDF...</span>';
+                button.disabled = true;
+
+                setTimeout(async () => {
+                    try {
+                        if (typeof html2canvas === 'undefined' || typeof window.jspdf === 'undefined') {
+                            throw new Error('Bibliotecas não carregadas');
+                        }
+
+                        const resultArea = document.getElementById('result-screen');
+                        const canvas = await html2canvas(resultArea, {
+                            backgroundColor: '#f8fafc',
+                            scale: 1.5,
+                            allowTaint: true,
+                            useCORS: false
+                        });
+
+                        const { jsPDF } = window.jspdf;
+                        const pdf = new jsPDF('p', 'mm', 'a4');
+                        
+                        const imgWidth = 200;
+                        const pageHeight = 295;
+                        const imgHeight = (canvas.height * imgWidth) / canvas.width;
+                        
+                        pdf.setFontSize(24);
+                        pdf.setTextColor(0, 212, 170);
+                        pdf.text('Relatório de Avaliação Neurológica Inteligente', 105, 15, { align: 'center' });
+                        
+                        const imgData = canvas.toDataURL('image/png');
+                        pdf.addImage(imgData, 'PNG', 5, 25, imgWidth, imgHeight);
+                        
+                        pdf.setFontSize(8);
+                        pdf.setTextColor(100, 100, 100);
+                        pdf.text(`Gerado em: ${new Date().toLocaleDateString('pt-BR')}`, 105, 285, { align: 'center' });
+                        
+                        pdf.save(`Relatorio_Neurologico_${new Date().toISOString().split('T')[0]}.pdf`);
+                        
+                        button.innerHTML = originalText;
+                        button.disabled = false;
+                        closeShareModal();
+                        
+                    } catch (error) {
+                        console.error('Erro ao gerar PDF:', error);
+                        button.innerHTML = '<span>Erro - Tente novamente</span>';
+                        setTimeout(() => {
+                            button.innerHTML = originalText;
+                            button.disabled = false;
+                        }, 3000);
+                    }
+                }, 100);
+                
+            } catch (error) {
+                console.error('Erro ao iniciar geração de PDF:', error);
+                button.innerHTML = originalText;
+                button.disabled = false;
+            }
+        }
+
+        /**
+         * Download como imagem
+         */
+        function downloadAsImage() {
+            try {
+                const button = event.target;
+                const originalText = button.innerHTML;
+                button.innerHTML = '<div class="tech-spinner w-4 h-4 rounded-full inline-block"></div><span>Gerando Imagem...</span>';
+                button.disabled = true;
+
+                setTimeout(async () => {
+                    try {
+                        if (typeof html2canvas === 'undefined') {
+                            throw new Error('html2canvas não carregado');
+                        }
+
+                        const resultArea = document.getElementById('result-screen');
+                        const canvas = await html2canvas(resultArea, {
+                            backgroundColor: '#f8fafc',
+                            scale: 2,
+                            allowTaint: true,
+                            useCORS: false
+                        });
+
+                        canvas.toBlob((blob) => {
+                            const url = URL.createObjectURL(blob);
+                            const link = document.createElement('a');
+                            link.download = `Relatorio_Neurologico_${new Date().toISOString().split('T')[0]}.png`;
+                            link.href = url;
+                            
+                            document.body.appendChild(link);
+                            link.click();
+                            document.body.removeChild(link);
+                            
+                            URL.revokeObjectURL(url);
+                            
+                            button.innerHTML = originalText;
+                            button.disabled = false;
+                            closeShareModal();
+                        }, 'image/png');
+                        
+                    } catch (error) {
+                        console.error('Erro ao gerar imagem:', error);
+                        button.innerHTML = '<span>Erro - Tente novamente</span>';
+                        setTimeout(() => {
+                            button.innerHTML = originalText;
+                            button.disabled = false;
+                        }, 3000);
+                    }
+                }, 100);
+                
+            } catch (error) {
+                console.error('Erro ao iniciar geração de imagem:', error);
+                button.innerHTML = originalText;
+                button.disabled = false;
+            }
+        }
+
+        /**
+         * Compartilhar como texto
+         */
+        function shareText() {
+            const text = `Acabei de realizar minha Avaliação Neurológica Inteligente!\n\nFaça você também esta análise científica avançada com IA para identificar indicadores neurológicos e de saúde mental.`;
+            
+            if (navigator.share) {
+                navigator.share({
+                    title: 'Meu Relatório - Avaliação Neurológica Inteligente',
+                    text: text,
+                    url: window.location.href
+                });
+            } else {
+                navigator.clipboard.writeText(text + '\n' + window.location.href).then(() => {
+                    const button = event.target;
+                    const originalText = button.innerHTML;
+                    button.innerHTML = '<svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path></svg><span>Copiado!</span>';
+                    
+                    setTimeout(() => {
+                        button.innerHTML = originalText;
+                    }, 3000);
+                });
+            }
+            closeShareModal();
+        }
+
+        /**
+         * Reiniciar quiz
+         */
+        function restartQuiz() {
+            currentQuestion = 0;
+            userAnswers = [];
+            testUuid = null;
+            currentPixCode = null;
+            paymentCompleted = false;
+            
+            if (paymentCheckInterval) {
+                clearInterval(paymentCheckInterval);
+            }
+            
+            document.getElementById('result-screen').classList.add('hidden');
+            document.getElementById('home-screen').classList.remove('hidden');
+        }
+
+        /**
+         * Mostrar alerta personalizado
+         */
+        function showCustomAlert(message) {
+            const modal = document.createElement('div');
+            modal.className = 'fixed inset-0 bg-black/80 backdrop-blur-sm flex items-center justify-center z-50';
+            modal.innerHTML = `
+                <div class="glass-card p-8 rounded-3xl shadow-2xl max-w-md w-full mx-4 animate-scale-in">
+                    <div class="text-center">
+                        <div class="w-16 h-16 mx-auto mb-6 bg-gradient-to-br from-primary/20 to-secondary/20 rounded-2xl flex items-center justify-center">
+                            <svg class="w-8 h-8 text-primary" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-3L13.732 4c-.77-1.333-2.694-1.333-3.464 0L3.34 16c-.77 1.333.192 3 1.732 3z"></path>
+                            </svg>
+                        </div>
+                        <p class="text-gray-700 dark:text-gray-300 mb-8 text-lg leading-relaxed">${message}</p>
+                        <button class="tech-button text-white px-8 py-3 rounded-xl font-bold" onclick="this.closest('.fixed').remove()">OK</button>
+                    </div>
+                </div>
+            `;
+            document.body.appendChild(modal);
+        }
+
+        // Animação de entrada da página
+        window.addEventListener('load', () => {
+            document.body.style.opacity = '0';
+            document.body.style.transition = 'opacity 0.8s ease-in-out';
+            setTimeout(() => {
+                document.body.style.opacity = '1';
+            }, 100);
+        });
+    </script>
+</body>
+</html>
